@@ -1,0 +1,28 @@
+[project]
+name = "winback"
+version = "0.1.0"
+description = "Winback — recover missed deals with smart, timed sequences triggered by Stripe, Shopify, and Calendly webhooks."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "Winback"}]
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn==0.34.0",
+    "openai==1.58.1",
+    "stripe==11.4.1",
+    "python-dotenv==1.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["httpx==0.28.1", "pytest==8.3.4", "pytest-asyncio==0.24.0"]
+
+[project.scripts]
+winback = "followup.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/followup"]
